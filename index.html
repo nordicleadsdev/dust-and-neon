@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120a22">
+<title>Пыль и неон</title>
+<meta name="claude:search" content="Игровой автомат на ненастоящие фантики в стиле космического вестерна: 5 барабанов, 20 линий, три охотницы и бонус с бесплатными спинами. Можно крутить барабаны, менять ставку, включать автоспин и смотреть честную статистику в симуляторе. Слот, slot machine, space western.">
+<link rel="icon" href="./art/star.webp">
+  <script type="module" crossorigin src="./assets/index-CThoeldN.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/CanvasPool-BKDE80UW.js">
+  <link rel="modulepreload" crossorigin href="./assets/Filter-Bu87wPOF.js">
+  <link rel="modulepreload" crossorigin href="./assets/BatchableSprite-BAYuuZ8d.js">
+  <link rel="modulepreload" crossorigin href="./assets/BufferResource-DlH9cUDb.js">
+  <link rel="modulepreload" crossorigin href="./assets/GlUniformGroupSystem-CWKKD4QD.js">
+  <link rel="modulepreload" crossorigin href="./assets/GpuUboSystem-BiScIyZo.js">
+  <link rel="modulepreload" crossorigin href="./assets/GCManagedHash-Cr6Tivtl.js">
+  <link rel="modulepreload" crossorigin href="./assets/canvasUtils-C1Icdo_u.js">
+  <link rel="modulepreload" crossorigin href="./assets/Cache-BVF2SUh8.js">
+  <link rel="modulepreload" crossorigin href="./assets/getPo2TextureFromSource-BSqwqHoM.js">
+  <link rel="modulepreload" crossorigin href="./assets/getTextureBatchBindGroup-DrX7oWoh.js">
+  <link rel="modulepreload" crossorigin href="./assets/GraphicsContext-Bad0ArjM.js">
+  <link rel="modulepreload" crossorigin href="./assets/Graphics-DNNXCENm.js">
+  <link rel="modulepreload" crossorigin href="./assets/TextStyle-xdqG-mdj.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-DQIWDTIY.css">
+</head>
+<body>
+<div id="stage" aria-hidden="true"></div>
+
+<div id="ui">
+  <header id="top">
+    <img id="logo" src="./art/logo.webp" alt="Пыль и неон" width="900" height="215">
+    <div id="hunt" hidden>
+      <img id="huntFace" alt="" width="64" height="64">
+      <dl>
+        <div id="huntNameBox"><dt>Охота</dt><dd id="huntName"></dd></div>
+        <div><dt>Осталось</dt><dd id="huntLeft"></dd></div>
+        <div id="huntMultBox"><dt>Множитель</dt><dd id="huntMult"></dd></div>
+        <div><dt>Собрано</dt><dd id="huntWon"></dd></div>
+      </dl>
+    </div>
+    <nav id="menu" aria-label="Меню">
+      <button type="button" id="rulesBtn">Правила</button>
+      <button type="button" id="simBtn">Симулятор</button>
+      <button type="button" id="muteBtn" class="square" aria-label="Звук">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="m17 9 5 6m0-6-5 6"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div id="big" hidden>
+    <div id="bigTitle"></div>
+    <div id="bigSum"></div>
+    <div id="bigHint">Нажми, чтобы продолжить</div>
+  </div>
+
+  <footer id="hud">
+    <p id="say" role="status"></p>
+    <div class="bar">
+      <div class="meter" id="balBox"><span>Баланс</span><output id="balance">0</output></div>
+      <div class="bet" id="betBox">
+        <button type="button" id="betDown" class="square" aria-label="Уменьшить ставку">−</button>
+        <div class="meter"><span>Ставка</span><output id="bet">0</output></div>
+        <button type="button" id="betUp" class="square" aria-label="Увеличить ставку">+</button>
+      </div>
+      <div class="meter" id="winBox"><span>Выигрыш</span><output id="win">0</output></div>
+      <div id="autoBox">
+        <div id="autoMenu" hidden>
+          <button type="button" data-auto="10">10</button>
+          <button type="button" data-auto="25">25</button>
+          <button type="button" data-auto="50">50</button>
+        </div>
+        <button type="button" id="autoBtn" aria-expanded="false" aria-controls="autoMenu">Авто</button>
+      </div>
+      <button type="button" id="spin" aria-label="Крутить">
+        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.5 2.8v4.6h-4.6"/></svg>
+        <svg class="halt" viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></svg>
+      </button>
+      <button type="button" id="turboBtn" aria-pressed="false">Турбо</button>
+    </div>
+  </footer>
+</div>
+
+<dialog id="pick" aria-labelledby="pickTitle">
+  <h2 id="pickTitle">Кто ведёт охоту?</h2>
+  <p id="pickSub"></p>
+  <div id="pickCards"></div>
+</dialog>
+
+<dialog id="rules" aria-labelledby="rulesTitle">
+  <header><h2 id="rulesTitle">Правила</h2><button type="button" class="close square" aria-label="Закрыть">×</button></header>
+  <div class="body" id="rulesBody"></div>
+</dialog>
+
+<dialog id="sim" aria-labelledby="simTitle">
+  <header><h2 id="simTitle">Симулятор</h2><button type="button" class="close square" aria-label="Закрыть">×</button></header>
+  <div class="body" id="simBody"></div>
+</dialog>
+
+<dialog id="broke" aria-labelledby="brokeTitle">
+  <div class="body">
+    <h2 id="brokeTitle">Фантики кончились</h2>
+    <p id="brokeText"></p>
+    <button type="button" id="restartBtn" class="primary">Начать заново</button>
+  </div>
+</dialog>
+
+</body>
+</html>
